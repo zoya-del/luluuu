@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027 ✨ | Always With You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg1:#090b1a; --bg2:#14122e; --bg3:#24193c;
+      --gold:#f6c97f; --gold2:#ffe4b5; --rose:#f3a6c8; --lav:#b8a4ff; --sky:#8ad8ff;
+      --txt:#f8f5ff; --soft:rgba(248,245,255,.78); --muted:rgba(248,245,255,.54);
+      --glass:rgba(255,255,255,.065); --bdr:rgba(255,255,255,.14); --bgold:rgba(246,201,127,.36);
+      --fd:'Playfair Display',Georgia,serif; --fb:'Plus Jakarta Sans',system-ui,sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:var(--fb); color:var(--txt); min-height:100vh; overflow-x:hidden; line-height:1.65;
+      background:
+        radial-gradient(circle at 20% 10%,rgba(184,164,255,.16),transparent 40%),
+        radial-gradient(circle at 80% 30%,rgba(243,166,200,.14),transparent 42%),
+        radial-gradient(circle at 50% 95%,rgba(246,201,127,.18),transparent 46%),
+        linear-gradient(180deg,var(--bg1),var(--bg2) 50%,var(--bg3));
+    }
+    #sky,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+    #sky{z-index:0} #fx{z-index:3}
+    #pb{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--lav),var(--rose),var(--gold));box-shadow:0 0 12px rgba(246,201,127,.7)}
+    .music{
+      position:fixed;top:16px;right:16px;z-index:50;display:inline-flex;align-items:center;gap:8px;
+      padding:9px 14px;border-radius:999px;border:1px solid var(--bdr);background:rgba(15,14,34,.68);
+      backdrop-filter:blur(12px);color:var(--txt);font:500 .8rem var(--fb);cursor:pointer;
+    }
+    .bars{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
+    .bars i{display:block;width:2.5px;height:4px;background:var(--gold);border-radius:2px}
+    .music.on .bars i:nth-child(1){animation:bb .9s infinite}
+    .music.on .bars i:nth-child(2){animation:bb .9s infinite .2s}
+    .music.on .bars i:nth-child(3){animation:bb .9s infinite .4s}
+    @keyframes bb{0%,100%{height:4px}50%{height:12px}}
+    @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+    @keyframes pr{0%{transform:scale(.95);opacity:.8}100%{transform:scale(1.32);opacity:0}}
+    .gate{
+      position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      padding:24px;text-align:center;transition:opacity .8s,visibility .8s,transform .8s;
+      background:radial-gradient(circle at 50% 42%,rgba(246,201,127,.14),transparent 52%),linear-gradient(180deg,#070917,#13112a 55%,#1d1533);
+    }
+    .gate.hide{opacity:0;visibility:hidden;transform:scale(1.04);pointer-events:none}
+    .orb{
+      width:108px;height:108px;border-radius:50%;display:grid;place-items:center;margin-bottom:26px;position:relative;
+      background:radial-gradient(circle at 35% 30%,#fff2cc,var(--gold) 45%,#d6855b);font-size:2.4rem;
+      box-shadow:0 0 40px rgba(246,201,127,.45),0 0 85px rgba(243,166,200,.28);animation:fl 4s ease-in-out infinite;
+    }
+    .orb::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(246,201,127,.35);animation:pr 2.6s ease-out infinite}
+    .badge{font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);margin-bottom:10px}
+    .gt{font-family:var(--fd);font-size:clamp(2rem,6.5vw,3.3rem);line-height:1.15;margin-bottom:12px;background:linear-gradient(120deg,#fff9ec,var(--gold),var(--rose));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .gs{max-width:410px;color:var(--soft);margin-bottom:28px;font-size:.98rem}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:999px;border:none;
+      background:linear-gradient(135deg,#ffe2a4,#f5b971 45%,#f3a6c8);color:#1f142e;font:700 .95rem var(--fb);
+      cursor:pointer;text-decoration:none;box-shadow:0 10px 28px rgba(246,201,127,.34);transition:transform .2s,box-shadow .2s;
+    }
+    .btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(246,201,127,.48)}
+    .btn2{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:999px;
+      border:1px solid var(--bdr);background:var(--glass);color:var(--txt);font:500 .9rem var(--fb);cursor:pointer;transition:.2s;
+    }
+    .btn2:hover{border-color:var(--bgold);transform:translateY(-1px)}
+    .hint{margin-top:12px;font-size:.78rem;color:var(--muted)}
+    main{position:relative;z-index:2;max-width:740px;margin:0 auto;padding:0 18px 80px}
+    section{padding:62px 0 24px}
+    .rv{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s ease}
+    .rv.vis{opacity:1;transform:none}
+    .tag{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;background:rgba(246,201,127,.12);border:1px solid rgba(246,201,127,.28);color:var(--gold2);font-size:.73rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+    h2.st{font-family:var(--fd);font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.2;margin-bottom:8px;color:#fff9ee}
+    h2.st em{color:var(--gold);font-style:italic}
+    .sd{color:var(--soft);font-size:.95rem;margin-bottom:24px;max-width:560px}
+    .hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:74px}
+    .pill{padding:7px 18px;border-radius:999px;border:1px solid var(--bgold);background:rgba(246,201,127,.08);color:var(--gold2);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px}
+    .yr{font-family:var(--fd);font-size:clamp(4.2rem,18vw,7.4rem);font-weight:700;line-height:.95;margin-bottom:12px;background:linear-gradient(135deg,#fffdf7 10%,var(--gold) 45%,var(--rose) 78%,var(--lav));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 12px 30px rgba(246,201,127,.24))}
+    .hh{font-family:var(--fd);font-style:italic;font-size:clamp(1.4rem,4.5vw,2.1rem);color:#fff6e6;margin-bottom:14px}
+    .hc{max-width:490px;color:var(--soft);margin-bottom:28px}
+    .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:30px}
+    .cue{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);animation:fl 2.2s ease-in-out infinite}
+    .card{background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.03));border:1px solid var(--bdr);border-radius:22px;backdrop-filter:blur(15px);box-shadow:0 18px 46px rgba(0,0,0,.42);padding:26px 22px;position:relative;overflow:hidden}
+    .lcard{border-color:var(--bgold);padding:30px 24px}
+    .sal{font-family:var(--fd);font-style:italic;font-size:1.35rem;color:var(--gold);margin-bottom:16px}
+    .lbody p{color:rgba(252,249,255,.92);line-height:1.85;margin-bottom:14px}
+    .hi{color:var(--gold2);font-weight:600}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+    .pitem{padding:16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+    .pitem b{display:block;color:#fff6e6;margin:6px 0 3px;font-size:.95rem}
+    .pitem small{color:var(--soft);font-size:.84rem;line-height:1.45;display:block}
+    .sign{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px}
+    .sign em{font-family:var(--fd);font-size:1.3rem;color:var(--rose)}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+    .chip{padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:var(--soft);font:500 .8rem var(--fb);cursor:pointer;transition:.2s}
+    .chip:hover{border-color:var(--gold);color:#fff7e8;background:rgba(246,201,127,.14)}
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    .inp{flex:1 1 200px;padding:13px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(10,12,28,.58);color:var(--txt);font:.92rem var(--fb);outline:none}
+    .inp:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(246,201,127,.14)}
+    .wtags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+    .wt{padding:6px 12px;border-radius:999px;background:rgba(246,201,127,.12);border:1px solid rgba(246,201,127,.3);color:var(--gold2);font-size:.8rem}
+    .env{padding:20px 18px;border-radius:18px;background:linear-gradient(150deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--bdr);text-align:left;cursor:pointer;color:var(--txt);font-family:var(--fb);transition:.25s}
+    .env:hover{transform:translateY(-4px);border-color:var(--bgold)}
+    .env.op{border-color:rgba(243,166,200,.45)}
+    .et{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .es{font-size:.68rem;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--gold2);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+    .env.op .es{background:rgba(243,166,200,.18);color:#ffd3e6}
+    .env h4{font-family:var(--fd);font-size:1.12rem;color:#fff7ea;line-height:1.3}
+    .cp{padding:18px;border-radius:18px;background:rgba(255,255,255,.055);border:1.5px dashed rgba(246,201,127,.38);display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:.2s}
+    .cp.cl{border-style:solid;border-color:rgba(138,216,255,.52);background:rgba(138,216,255,.09)}
+    .ch{display:flex;gap:10px;align-items:flex-start}
+    .ch h4{font-size:.96rem;color:#fff8eb;margin-bottom:2px}
+    .ch p{font-size:.82rem;color:var(--soft);line-height:1.45}
+    .cf{display:flex;justify-content:space-between;align-items:center;padding-top:9px;border-top:1px solid rgba(255,255,255,.09)}
+    .cb{padding:6px 13px;border-radius:999px;border:1px solid var(--bgold);background:rgba(246,201,127,.14);color:var(--gold2);font:600 .75rem var(--fb);cursor:pointer}
+    .cp.cl .cb{background:rgba(138,216,255,.2);border-color:rgba(138,216,255,.55);color:#d6f1ff}
+    .bl{display:flex;flex-direction:column;gap:9px;margin-bottom:16px}
+    .bi{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);cursor:pointer;user-select:none}
+    .cc{width:23px;height:23px;border-radius:50%;border:2px solid rgba(246,201,127,.55);display:grid;place-items:center;flex-shrink:0;font-size:.8rem;color:#1c1328}
+    .bi.dn .cc{background:linear-gradient(135deg,var(--gold),var(--rose));border-color:transparent}
+    .bi.dn .bt{color:var(--muted);text-decoration:line-through}
+    .fin{text-align:center;padding:54px 22px;border-color:rgba(243,166,200,.35);background:radial-gradient(circle at 50% 0%,rgba(246,201,127,.16),transparent 60%),linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03))}
+    .fin h2{font-family:var(--fd);font-size:clamp(1.9rem,6vw,2.8rem);margin:10px 0 12px;background:linear-gradient(120deg,#fff9ec,var(--gold),var(--rose));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .fin p{max-width:480px;margin:0 auto 24px;color:var(--soft);line-height:1.8}
+    .fn{margin-top:22px;font-family:var(--fd);font-style:italic;font-size:1.18rem;color:var(--gold2)}
+    .modal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(6,7,20,.74);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:.28s}
+    .modal.open{opacity:1;visibility:visible}
+    .mcard{width:100%;max-width:460px;border-radius:22px;padding:28px 24px 22px;background:linear-gradient(160deg,#1b1739,#14122a);border:1px solid var(--bgold);text-align:center;position:relative;box-shadow:0 24px 66px rgba(0,0,0,.6)}
+    .mx{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid var(--bdr);background:rgba(255,255,255,.06);color:var(--txt);font-size:1.1rem;cursor:pointer}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(18px);z-index:90;padding:11px 18px;border-radius:999px;background:rgba(22,19,46,.94);border:1px solid var(--bgold);color:var(--gold2);font-size:.86rem;opacity:0;pointer-events:none;transition:.28s;max-width:90vw;text-align:center}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    footer{text-align:center;padding:18px 16px 38px;font-size:.78rem;color:var(--muted);position:relative;z-index:2}
+  </style>
+</head>
+<body>
+  <div id="pb"></div>
+  <canvas id="sky"></canvas>
+  <canvas id="fx"></canvas>
+  <button class="music" id="musicBtn"><span class="bars"><i></i><i></i><i></i></span><span id="mTxt">Music Off</span></button>
+
+  <div class="gate" id="gate">
+    <div class="orb">✨</div>
+    <div class="badge">A Little Surprise For You</div>
+    <h1 class="gt" id="iTitle">Hey Bestie</h1>
+    <p class="gs">2027 vandhaachu… unakkaga romba anboda oru chinna digital surprise ready panni iruken. Ready ah?</p>
+    <button class="btn" id="openBtn">Open Your Surprise ✨</button>
+    <p class="hint">🔊 Tap pannina gentle music-oda open aagum</p>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="pill">✦ Happy New Year ✦</div>
+      <div class="yr">2027</div>
+      <h2 class="hh">Naan eppovum un kudavey irupen.</h2>
+      <p class="hc">Indha pudhu varusham unakku full-ah peace, sirippu, nalla memories, innum neraiya sandhosham kondu varanum. Enna nadandhaalum… <strong style="color:var(--gold2)">nee thaniya illa.</strong></p>
+      <div class="acts">
+        <a href="#letter" class="btn">Read My Note 💌</a>
+        <button class="btn2" id="sparkBtn">Pop Sparkles 🎆</button>
+      </div>
+      <div class="cue">Scroll down ↓</div>
+    </section>
+
+    <section id="letter" class="rv">
+      <div class="tag">💌 From The Heart</div>
+      <h2 class="st">Unakkaga oru <em>chinna letter</em></h2>
+      <p class="sd">New Year start-la naan unakku sollanum nu nenacha sila real vishayam.</p>
+      <div class="card lcard">
+        <div class="sal" id="lSal">Dear Bestie,</div>
+        <div class="lbody">
+          <p>Happy New Year 2027! 🎉 Oru pudhu varusham start aagudhu… oru fresh page, neraiya pudhu moments, innum nalla naal ellam unakkaga wait pannitu irukku.</p>
+          <p>Life eppovum smooth-ah irukkaadhu nu nammakku theriyum — sila naal semma happy-ah irukkum, sila naal konjam tiring-ah irukkum. Aana adhu ellathulaum oru vishayam mattum eppovum maaraadhu: <span class="hi">naan un kudavey irupen.</span></p>
+          <p>Nee sirikkumbodhu un kooda serndhu sirippen. Unakku pesa thonumbodhu judgment illaama keppen. Amaithiyaa irukanum nu thoninaalum, un pakkam amaithiyaa ukkaandhiruppen. Indha 2027-la nee nenaicha nalla vishayam ellam nadakkanum — un smile eppovum bright-ah irukanum.</p>
+          <p>Eppovum nyabagam vechuko: <span class="hi">en life-la kidaicha best gift-la nee oruthi.</span> Let’s make 2027 unforgettable together! 🤍</p>
+        </div>
+        <div class="grid" style="margin-top:18px">
+          <div class="pitem">🌙<b>Anytime, Any Hour</b><small>2 AM-ah irundhaalum busy naal-ah irundhaalum — one text podhum.</small></div>
+          <div class="pitem">🤍<b>No Judgment</b><small>Unakku thonuradha apdiye sollalaam. Eppovum purinjukkiren.</small></div>
+          <div class="pitem">✨<b>Loudest Cheerleader</b><small>Un ovvoru chinna periya win-kum front row-la naan iruppen.</small></div>
+        </div>
+        <div class="sign">
+          <div><small style="color:var(--muted)">Always right by your side,</small><br><em id="sSign">Un Best Friend 🤍</em></div>
+          <small style="color:var(--muted)">01 · 01 · 2027</small>
+        </div>
+      </div>
+    </section>
+
+    <section id="lanterns" class="rv">
+      <div class="tag">🏮 Make A Wish</div>
+      <h2 class="st">2027 sky-ku oru <em>lantern</em> anuppu</h2>
+      <p class="sd">Indha varusham unakku enna venum nu type pannu (or chip tap pannu). Sky-la lantern parandhu pogum!</p>
+      <div class="card">
+        <div class="chips">
+          <button class="chip" data-w="Full peace & good vibes 🤍">Peace &amp; good vibes</button>
+          <button class="chip" data-w="Big career wins 🚀">Big career wins</button>
+          <button class="chip" data-w="More travel & memories ✈️">Travel &amp; memories</button>
+          <button class="chip" data-w="Endless laughter 😂">Endless laughter</button>
+          <button class="chip" data-w="Good health & bright days ☀️">Good health</button>
+        </div>
+        <div class="row">
+          <input class="inp" id="wIn" maxlength="60" placeholder="Type your 2027 wish here..." />
+          <button class="btn" id="relBtn">Release Lantern 🏮</button>
+        </div>
+        <div class="wtags" id="wTags"></div>
+      </div>
+    </section>
+
+    <section id="open-when" class="rv">
+      <div class="tag">✉️ Just In Case</div>
+      <h2 class="st"><em>Open When…</em> 2027 Notes</h2>
+      <p class="sd">Indha year eppovavadhu oru chinna boost venum na, thirumba open panni padichu paaru.</p>
+      <div class="grid" id="envGrid"></div>
+    </section>
+
+    <section id="coupons" class="rv">
+      <div class="tag">🎟️ Bestie Pass</div>
+      <h2 class="st">2027 <em>Naan Irupen</em> Coupons</h2>
+      <p class="sd">Claim pannitu indha varusham eppo venum naalum use panniko!</p>
+      <div class="grid" id="cpGrid"></div>
+    </section>
+
+    <section id="bucket" class="rv">
+      <div class="tag">📝 Together In 2027</div>
+      <h2 class="st">Namma 2027 <em>Bucket List</em></h2>
+      <p class="sd">Indha varusham namma renderu serndhu tick pannanum nu list. Un idea-vum add pannalaam!</p>
+      <div class="card">
+        <div class="bl" id="bkList"></div>
+        <div class="row">
+          <input class="inp" id="bkIn" maxlength="55" placeholder="Add another plan for 2027..." />
+          <button class="btn2" id="bkBtn">+ Add Plan</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="finale" class="rv">
+      <div class="card fin">
+        <div style="font-size:2.9rem;animation:fl 3.5s ease-in-out infinite">🎆</div>
+        <h2>Happy New Year 2027!</h2>
+        <p>Indha varusham unakku romba azhaga, safe-ah, peaceful-ah, super happy-ah poganum. Endha situation vandhaalum… <strong style="color:var(--gold2)">naan eppovum un kudavey irupen.</strong> Thank you for being my constant!</p>
+        <button class="btn" id="celBtn">Celebrate 2027! 🎇</button>
+        <div class="fn" id="fSign">Always with you ✨</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Made with 🤍 for a special best friend · Happy New Year 2027</footer>
+
+  <div class="modal" id="modal">
+    <div class="mcard">
+      <button class="mx" id="mClose">×</button>
+      <div id="mEmo" style="font-size:2.4rem;margin-bottom:8px">💌</div>
+      <div style="font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:6px">Open When</div>
+      <h3 id="mTit" style="font-family:var(--fd);font-size:1.5rem;color:#fff8ea;margin-bottom:12px"></h3>
+      <p id="mMsg" style="color:rgba(250,246,255,.92);line-height:1.8;margin-bottom:16px"></p>
+      <div id="mSig" style="font-family:var(--fd);font-style:italic;color:var(--rose);margin-bottom:18px"></div>
+      <button class="btn2" id="mDone">Save This Feeling ✨</button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ====== INGA UNGA DETAILS EDIT PANNIKKO ======
+    const CONFIG = {
+      friendName: "Bestie",          // Ava name or nickname
+      senderName: "Un Best Friend",  // Un name or nickname
+      customAudioUrl: ""             // Optional MP3 link (empty-ah vitta built-in soft music play aagum)
+    };
+    // ==============================================
+
+    const CARDS = [
+      { id:"tired", ic:"😮‍💨", t:"You feel drained & tired", m:"Konjam pause pannu, deep breath eduthuko. Ellathaiyum indha second-laye fix panna vendam. Rest edukkuraadhu thappu illa. Energy back vandhadhum paathukalaam — adhuvaraikum naan iruken, chill-ah iru." },
+      { id:"alone", ic:"🌙", t:"You feel a little lonely", m:"Un phone-la oru text/call dooram-la naan eppovum iruken. Periya conversation venum nu illa — oru meme, voice note, illa 'bore adikudhu' nu anuppu. Nee eppovum thaniya illa." },
+      { id:"doubt", ic:"🌟", t:"You doubt yourself", m:"Evlo thooram vandhirukka, evlo handle panni irukka nu paaru. Nee nenakkiradha vida romba strong, smart, capable. Indha 2027-la un potential ellathukkum theriyum. I believe in you 100%!" },
+      { id:"laugh", ic:"😂", t:"You just need a laugh", m:"Alert! Emergency silliness needed! Call pannu — old funny memories pesi, pointless jokes solli, stomach valikkira alavuku sirikkalaam. Serious face allowed illa!" },
+      { id:"2am", ic:"🌌", t:"You can't sleep at 2 AM", m:"Overthinking mode ON aagiducha? Water kudi, calm song podu. Apdiyum thoongala na yosikaama ping pannu — random stories pesalam. Night shift bestie ready!" },
+      { id:"win", ic:"🏆", t:"Something awesome happens!", m:"YAAAAAY!! Modhalla enaku sollanum okva?! Chinna win-ah irundhaalum periya milestone-ah irundhaalum, celebrate panna front row-la naan iruppen. So proud of you!" }
+    ];
+    const COUPONS = [
+      { id:"call", e:"📞", t:"Unlimited Chat / Rant Call", d:"Zero time limit, zero judgment. Eppo venum naalum dial pannalaam.", v:"Valid all 2027" },
+      { id:"treat", e:"🍨", t:"1 Free Treat On Me", d:"Biryani, coffee, ice cream, momos — un choice, en bill!", v:"Redeem anytime" },
+      { id:"walk", e:"🌆", t:"Chill Hangout / Walk", d:"Good music, evening breeze, peaceful company.", v:"Valid all 2027" },
+      { id:"memes", e:"🤣", t:"Emergency Meme Supply", d:"Instant reel & meme spam until you smile again.", v:"Unlimited uses" }
+    ];
+    const DEF_BK = [
+      { t:"One unplanned coffee / food outing", d:false },
+      { t:"Take 100 funny photos & actually keep them", d:false },
+      { t:"Celebrate every small win properly", d:false },
+      { t:"Watch a sunset & talk about random life plans", d:false },
+      { t:"Make a crazy new 2027 memory together", d:false }
+    ];
+
+    const $ = id => document.getElementById(id);
+    $("iTitle").textContent = `Hey ${CONFIG.friendName}`;
+    $("lSal").textContent = `Dear ${CONFIG.friendName},`;
+    $("sSign").textContent = `${CONFIG.senderName} 🤍`;
+    $("fSign").textContent = `Always with you — ${CONFIG.senderName} ✨`;
+
+    const ld = (k, f) => { try { return JSON.parse(localStorage.getItem("ny27_" + k)) ?? f; } catch { return f; } };
+    const sv = (k, v) => { try { localStorage.setItem("ny27_" + k, JSON.stringify(v)); } catch {} };
+    let tt; const say = m => { $("toast").textContent = m; $("toast").classList.add("show"); clearTimeout(tt); tt = setTimeout(() => $("toast").classList.remove("show"), 2500); };
+
+    // Built-in gentle Web Audio music box
+    let ac, mi, ext, mOn = false, step = 0;
+    const ch = [[261.6,329.6,392,493.9],[220,261.6,329.6,392],[174.6,220,261.6,329.6],[196,246.9,293.7,392]];
+    const note = (f, dur=2.6, v=0.035) => {
+      if (!ac) return;
+      const n = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(f, n);
+      g.gain.setValueAtTime(0.0001, n); g.gain.exponentialRampToValueAtTime(v, n+0.08); g.gain.exponentialRampToValueAtTime(0.0001, n+dur);
+      o.connect(g); g.connect(ac.destination); o.start(n); o.stop(n+dur+0.05);
+    };
+    const chime = () => { try { if (!ac) ac = new (AudioContext||webkitAudioContext)(); if (ac.state==="suspended") ac.resume(); [523.3,659.3,784,1046.5].forEach((f,i)=>setTimeout(()=>note(f,1.4,.05),i*85)); } catch {} };
+    const musicOn = () => {
+      if (CONFIG.customAudioUrl) { if (!ext) { ext = new Audio(CONFIG.customAudioUrl); ext.loop = true; ext.volume = 0.45; } ext.play().catch(()=>{}); }
+      else { try { if (!ac) ac = new (AudioContext||webkitAudioContext)(); if (ac.state==="suspended") ac.resume(); clearInterval(mi); const tick = () => { const c = ch[Math.floor(step/4)%4]; note(c[step%4]*(step%2?2:1),2.8,.03); if(step%4===0) note(c[0]/2,4,.022); step++; }; tick(); mi = setInterval(tick,950); } catch {} }
+      mOn = true; $("musicBtn").classList.add("on"); $("mTxt").textContent = "Music On";
+    };
+    const musicOff = () => { if (ext) ext.pause(); clearInterval(mi); mOn = false; $("musicBtn").classList.remove("on"); $("mTxt").textContent = "Music Off"; };
+    $("musicBtn").onclick = () => mOn ? musicOff() : musicOn();
+
+    // Starfield, lanterns & fireworks canvases
+    const sc = $("sky"), sx = sc.getContext("2d"), fc = $("fx"), fx = fc.getContext("2d");
+    let W=0, H=0, stars=[], parts=[], lans=[];
+    const cols = ["#f6c97f","#ffe7b8","#f3a6c8","#b8a4ff","#8ad8ff","#fff"];
+    function resize() {
+      const d = Math.min(devicePixelRatio||1, 2); W = innerWidth; H = innerHeight;
+      [sc, fc].forEach(c => { c.width = W*d; c.height = H*d; c.style.width = W+"px"; c.style.height = H+"px"; c.getContext("2d").setTransform(d,0,0,d,0,0); });
+      stars = Array.from({length:Math.min(120,Math.floor(W*H/7500))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.7+.4,a:Math.random()*.7+.25,s:Math.random()*.014+.005,p:Math.random()*6.28,h:Math.random()>.75?"#ffe4b5":"#fff"}));
+    }
+    const burst = (x,y,n=42) => { for(let i=0;i<n;i++){ const a=6.28*i/n+(Math.random()-.5)*.2, sp=Math.random()*4+1.5; parts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,dc:Math.random()*.016+.011,sz:Math.random()*2.6+1.2,c:cols[Math.floor(Math.random()*cols.length)]}); } };
+    const showFW = (b=6) => { for(let i=0;i<b;i++) setTimeout(()=>burst(W*(.16+Math.random()*.68),H*(.14+Math.random()*.42),46),i*300); };
+    const addLantern = txt => lans.push({x:W*(.2+Math.random()*.6),y:H+30,vx:(Math.random()-.5)*.3,vy:-(.9+Math.random()*.55),sw:Math.random()*6.28,sz:20+Math.random()*8,t:txt.length>26?txt.slice(0,24)+"…":txt});
+    function loop(t) {
+      sx.clearRect(0,0,W,H);
+      for(const s of stars){ sx.globalAlpha = s.a*(.65+.35*Math.sin(t*s.s*.1+s.p)); sx.fillStyle = s.h; sx.beginPath(); sx.arc(s.x,s.y,s.r,0,6.28); sx.fill(); }
+      sx.globalAlpha = 1;
+      fx.clearRect(0,0,W,H);
+      for(let i=lans.length-1;i>=0;i--){
+        const L=lans[i]; L.sw+=.025; L.x+=L.vx+Math.sin(L.sw)*.35; L.y+=L.vy;
+        if(L.y<-80){lans.splice(i,1);continue;}
+        fx.save(); fx.translate(L.x,L.y); fx.globalAlpha = L.y<H*.2 ? Math.max(0,L.y/(H*.2)) : 1;
+        const g=fx.createRadialGradient(0,0,2,0,0,L.sz*2.3); g.addColorStop(0,"rgba(255,224,150,.7)"); g.addColorStop(.5,"rgba(246,178,95,.25)"); g.addColorStop(1,"rgba(246,178,95,0)");
+        fx.fillStyle=g; fx.beginPath(); fx.arc(0,0,L.sz*2.3,0,6.28); fx.fill();
+        const bg=fx.createLinearGradient(0,-L.sz,0,L.sz); bg.addColorStop(0,"#fff2c2"); bg.addColorStop(.6,"#f7b267"); bg.addColorStop(1,"#e07a5f");
+        fx.fillStyle=bg; fx.beginPath();
+        if (fx.roundRect) fx.roundRect(-L.sz*.62,-L.sz*.82,L.sz*1.24,L.sz*1.6,8); else fx.rect(-L.sz*.62,-L.sz*.82,L.sz*1.24,L.sz*1.6);
+        fx.fill(); fx.font="500 12px 'Plus Jakarta Sans',sans-serif"; fx.textAlign="center"; fx.fillStyle="rgba(255,240,205,.95)"; fx.fillText(L.t,0,L.sz+18); fx.restore();
+      }
+      for(let i=parts.length-1;i>=0;i--){
+        const p=parts[i]; p.x+=p.vx; p.y+=p.vy; p.vy+=.045; p.vx*=.985; p.l-=p.dc;
+        if(p.l<=0){parts.splice(i,1);continue;}
+        fx.save(); fx.globalAlpha=p.l; fx.fillStyle=p.c; fx.shadowBlur=9; fx.shadowColor=p.c; fx.beginPath(); fx.arc(p.x,p.y,p.sz*p.l,0,6.28); fx.fill(); fx.restore();
+      }
+      requestAnimationFrame(loop);
+    }
+    addEventListener("resize", resize); resize(); requestAnimationFrame(loop);
+
+    // Controls & scroll
+    $("openBtn").onclick = () => { $("gate").classList.add("hide"); musicOn(); chime(); showFW(4); say(`Happy New Year 2027, ${CONFIG.friendName}! ✨`); };
+    $("sparkBtn").onclick = () => { chime(); showFW(5); };
+    $("celBtn").onclick = () => { chime(); showFW(10); say("Here's to our best year ever! 🎆🤍"); };
+    addEventListener("scroll", () => { const m = document.documentElement.scrollHeight - innerHeight; $("pb").style.width = (m>0?scrollY/m*100:0)+"%"; });
+    const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add("vis"); }), {threshold:.14});
+    document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+    // Wishes
+    let wishes = ld("wishes", []);
+    const renderW = () => { $("wTags").innerHTML = ""; wishes.forEach(w => { const s = document.createElement("span"); s.className = "wt"; s.textContent = "🏮 " + w; $("wTags").appendChild(s); }); };
+    const sendWish = t => {
+      const c = (t||"").trim(); if (!c) { say("Modhalla oru wish type pannu! ✨"); return $("wIn").focus(); }
+      addLantern(c); chime(); wishes = [c, ...wishes].slice(0, 8); sv("wishes", wishes); renderW(); $("wIn").value = ""; say("Un lantern sky-ku parandhu poiduchu! ✨");
+    };
+    $("relBtn").onclick = () => sendWish($("wIn").value);
+    $("wIn").onkeydown = e => { if(e.key==="Enter") sendWish($("wIn").value); };
+    document.querySelectorAll(".chip").forEach(c => c.onclick = () => sendWish(c.dataset.w));
+    renderW();
+
+    // Open When
+    const op = new Set(ld("op", []));
+    const openM = c => {
+      $("mEmo").textContent = c.ic; $("mTit").textContent = c.t; $("mMsg").textContent = c.m;
+      $("mSig").textContent = `— Always with you, ${CONFIG.senderName} 🤍`;
+      $("modal").classList.add("open"); op.add(c.id); sv("op", [...op]); renderE(); chime();
+    };
+    const closeM = () => $("modal").classList.remove("open");
+    $("mClose").onclick = closeM; $("mDone").onclick = () => { closeM(); say("Whenever you need this, I'm right here 🤍"); };
+    $("modal").onclick = e => { if(e.target===$("modal")) closeM(); };
+    addEventListener("keydown", e => { if(e.key==="Escape") closeM(); });
+    function renderE() {
+      $("envGrid").innerHTML = "";
+      CARDS.forEach(c => {
+        const b = document.createElement("button"); b.className = "env" + (op.has(c.id)?" op":"");
+        b.innerHTML = `<div class="et"><span style="font-size:1.6rem">${c.ic}</span><span class="es">${op.has(c.id)?"Read ✓":"Open"}</span></div><small style="color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-size:.7rem">Open When</small><h4>${c.t}</h4>`;
+        b.onclick = () => openM(c); $("envGrid").appendChild(b);
+      });
+    }
+    renderE();
+
+    // Coupons
+    const cl = new Set(ld("cl", []));
+    function renderC() {
+      $("cpGrid").innerHTML = "";
+      COUPONS.forEach(c => {
+        const on = cl.has(c.id), d = document.createElement("div"); d.className = "cp" + (on?" cl":"");
+        d.innerHTML = `<div class="ch"><span style="font-size:1.65rem">${c.e}</span><div><h4>${c.t}</h4><p>${c.d}</p></div></div><div class="cf"><small style="color:var(--muted);text-transform:uppercase;font-size:.7rem">${c.v}</small><button class="cb">${on?"Saved ✓":"Claim"}</button></div>`;
+        d.querySelector(".cb").onclick = () => { if(on) cl.delete(c.id); else { cl.add(c.id); burst(W*.5,H*.45,24); chime(); say("Coupon locked! Anytime redeem panniko 🎟️"); } sv("cl",[...cl]); renderC(); };
+        $("cpGrid").appendChild(d);
+      });
+    }
+    renderC();
+
+    // Bucket List
+    let bk = ld("bk", DEF_BK);
+    function renderB() {
+      $("bkList").innerHTML = "";
+      bk.forEach((it, i) => {
+        const r = document.createElement("div"); r.className = "bi" + (it.d?" dn":"");
+        r.innerHTML = `<span class="cc">${it.d?"✓":""}</span><span class="bt"></span>`;
+        r.querySelector(".bt").textContent = it.t;
+        r.onclick = () => { bk[i].d = !bk[i].d; sv("bk", bk); renderB(); if(bk[i].d){ burst(W*.5,H*.55,20); say("One more memory checked off! ✨"); } };
+        $("bkList").appendChild(r);
+      });
+    }
+    const addPlan = () => { const v = $("bkIn").value.trim(); if(!v){ say("Oru plan type pannu! 📝"); return $("bkIn").focus(); } bk.push({t:v,d:false}); sv("bk",bk); renderB(); $("bkIn").value=""; say("Added to our 2027 list! ✨"); };
+    $("bkBtn").onclick = addPlan; $("bkIn").onkeydown = e => { if(e.key==="Enter") addPlan(); };
+    renderB();
+  </script>
+</body>
+</html>
